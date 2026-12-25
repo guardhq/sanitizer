@@ -15,26 +15,29 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24.x'
-          cache: 'yarn'
+          cache: 'pnpm'
 
       - name: Update npm
         run: npm install -g npm@latest
 
       - name: Install Dependencies
-        run: yarn install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        run: yarn typecheck
+        run: pnpm typecheck
 
-      - name: Build
-        run: yarn build
+      - name: Build & Test
+        run: pnpm test
 
       - name: Check Package Exports
-        run: yarn check:package
+        run: pnpm check:package
 
       - name: Verify Release Tag
         env:
