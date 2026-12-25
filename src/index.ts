@@ -1,10 +1,6 @@
-import removeAccents from 'remove-accents';
-import unidecode from 'unidecode';
-import latinize from 'latinize';
-import unorm from 'unorm';
+import { sanitize } from './sanitize';
 
-function sanitize<T = string>(content: string, fallback?: T): string | T {
-  return unidecode(unorm.nfkc(latinize(removeAccents(content)))).replace(/\[\?\]/g, '') || fallback || '';
-}
-
+export type { SanitizeOptions } from './sanitize';
+export { cleanName } from './cleanName';
+export { sanitize };
 export default sanitize;
