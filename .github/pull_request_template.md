@@ -14,9 +14,9 @@ Closes #<!-- issue number, if applicable -->
 - [ ] Breaking change
 
 ## Checklist
-- [ ] `yarn typecheck` and `yarn build` pass.
-- [ ] Verified the output of the changed inputs.
-- [ ] Updated `README.md` where applicable.
+- [ ] `pnpm typecheck` and `pnpm test` pass.
+- [ ] Added or updated tests for the inputs this changes.
+- [ ] Updated `README.md` and `CHANGELOG.md` where needed.
 
 ## Notes for Reviewers
 <!-- Optional: trade-offs, follow-ups, or areas needing extra attention. -->
